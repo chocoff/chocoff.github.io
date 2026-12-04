@@ -47,11 +47,15 @@ export const baseRadius = (w: number, h: number) => Math.min(w, h) * (w < 640 ? 
 const REACH_UP = 2.3;
 const REACH_DOWN = 0.5;
 
+/** Below this width the side rail would cover the content, so the nav becomes a bottom tab bar. */
+export const RAIL_MIN = 1320;
+
 const BASE_DORMANT = 0.58;
 const SETTLE_MS = 1400;
 const wide = () => typeof window !== "undefined" && window.innerWidth >= 900;
-/** On narrow screens the bottom tab bar takes the last ~64px. */
-const baseLit = () => (wide() ? 0.94 : 0.82);
+/** Where the bottom tab bar is shown it takes the last ~64px: the fire sits above it. */
+const tabBar = () => typeof window !== "undefined" && window.innerWidth < RAIL_MIN;
+const baseLit = () => (!wide() ? 0.82 : tabBar() ? 0.88 : 0.94);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const ease = (t: number) => t * t * (3 - 2 * t);
 
@@ -101,7 +105,7 @@ export function stage(now = performance.now()): Stage {
     const room = scroll.restBottom - scroll.restContent - 0.03;
     const scale = Math.max(0.45, Math.min(wide() ? 1.1 : 0.8, room / ((REACH_UP + REACH_DOWN) * r1)));
     out.scale = scale;
-    y = Math.min(lerp(1.6, wide() ? 0.9 : 0.82, rest), scroll.restBottom - REACH_DOWN * r1 * scale);
+    y = Math.min(lerp(1.6, !wide() ? 0.82 : tabBar() ? 0.86 : 0.9, rest), scroll.restBottom - REACH_DOWN * r1 * scale);
     out.rot = idle + rest * Math.PI;
   }
 

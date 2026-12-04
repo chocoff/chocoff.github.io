@@ -628,7 +628,8 @@ html.js [data-reveal]:not([data-shown]) {
   border-right: 1px solid rgba(233, 223, 205, 0.06);
   pointer-events: none;
 }
-@media (max-width: 900px) {
+/* the side rail needs ~1320px: below that, centred content would run under it, so it becomes the bottom tab bar */
+@media (max-width: 1319px) {
   .sigils-glass {
     display: none;
   }
@@ -736,7 +737,7 @@ html.js [data-reveal]:not([data-shown]) {
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1319px) {
   .sigils {
     left: 0;
     right: 0;
@@ -1308,7 +1309,7 @@ html[data-phase="lit"] .hero .contact-rail {
   color: var(--ash-dim);
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 901px) {
+@media (min-width: 1320px) {
   .path[data-walk] .path-track {
     --track-start: 104px;
   }
@@ -1342,6 +1343,12 @@ html[data-phase="lit"] .hero .contact-rail {
   bottom: 22px;
   height: 2px;
   background: var(--stone-2);
+}
+/* above the bottom tab bar, wherever it is shown */
+@media (max-width: 1319px) {
+  .path[data-walk] .path-progress {
+    bottom: 76px;
+  }
 }
 .path[data-walk] .path-progress span {
   display: block;
@@ -2025,6 +2032,13 @@ html[data-phase="lit"] .hero .contact-rail {
   justify-self: end;
   font-size: 0.72rem;
   opacity: 0.8;
+}
+
+/* wherever the bottom tab bar is shown, the footer rests on top of it */
+@media (max-width: 1319px) {
+  .footer {
+    padding-bottom: 76px;
+  }
 }
 
 /* phones: the bottom tab bar is the floor, and one line no longer fits */

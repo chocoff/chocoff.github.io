@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { journey, monthYear } from "@/content/journey";
+import { RAIL_MIN } from "@/lib/flame";
 import { ui, type Lang } from "@/content/i18n";
 import { ArrowOutIcon } from "./icons";
 
@@ -50,10 +51,10 @@ export default function PathTrack({ lang }: { lang: Lang }) {
       const x = -p * dist;
       tr.style.transform = `translate3d(${x}px,0,0)`;
       sec.style.setProperty("--p", p.toFixed(4));
-      const wide = window.innerWidth > 900;
+      const rail = window.innerWidth >= RAIL_MIN;
       for (let i = 0; i < stops.length; i++) {
         const left = marks[i] - 22 + x;
-        const f = wide ? Math.max(0, Math.min(1, (left - FADE_FROM + FADE_SPAN) / FADE_SPAN)) : 1;
+        const f = rail ? Math.max(0, Math.min(1, (left - FADE_FROM + FADE_SPAN) / FADE_SPAN)) : 1;
         const v = f.toFixed(2);
         if (v !== fades[i]) {
           fades[i] = v;
