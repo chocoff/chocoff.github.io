@@ -37,7 +37,7 @@ export const site = {
 export const contact = {
   email: "rojasmfer@proton.me",
   whatsapp: "https://wa.me/595981133155",
-  resume: "/docs/fernando-rojas-resume.pdf",
+  resume: { en: "/assets/media/resume.pdf", es: "/assets/media/es_resume.pdf" } as L,
   linkedin: "https://www.linkedin.com/in/fernando-rojaschoco",
   github: "https://github.com/chocoff",
 } as const;

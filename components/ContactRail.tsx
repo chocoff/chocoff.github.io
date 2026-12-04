@@ -41,7 +41,7 @@ export default function ContactRail({ lang, size = "default" }: { lang: Lang; si
           <ChatIcon />
           <span>WhatsApp</span>
         </a>
-        <a className="action" href={contact.resume} download="Fernando-Rojas-Resume.pdf">
+        <a className="action" href={contact.resume[lang]} download={lang === "es" ? "Fernando-Rojas-Curriculum.pdf" : "Fernando-Rojas-Resume.pdf"}>
           <DownloadIcon />
           <span>{ui.resume[lang]}</span>
         </a>
