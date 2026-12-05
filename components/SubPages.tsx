@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { records } from "@/content/records";
 import { posts, upcoming } from "@/content/journal";
 import { monthName } from "@/content/journey";
@@ -37,14 +38,14 @@ export function JournalPage({ lang }: { lang: Lang }) {
       <h2 className="minor-title subpage-h">{ui.recordsTitle[lang]}</h2>
       <ol className="ledger">
         {sorted.map((r) => (
-          <li key={r.href} className="ledger-row">
+          <li key={r.href} className={r.image ? "ledger-row ledger-row-media" : "ledger-row"}>
             <time className="ledger-date" dateTime={r.date}>
               {formatDate(r.date, lang)}
             </time>
             <div className="ledger-text">
-              <h3 lang={r.lang}>
-                <a href={r.href} target="_blank" rel="noopener noreferrer">
-                  {r.title}
+              <h3>
+                <a href={r.href} hrefLang={r.lang} target="_blank" rel="noopener noreferrer">
+                  {r.title[lang]}
                 </a>
               </h3>
               <p>{r.summary[lang]}</p>
@@ -52,6 +53,12 @@ export function JournalPage({ lang }: { lang: Lang }) {
             <p className="ledger-source">
               {r.source} <ArrowOutIcon />
             </p>
+            {r.image && (
+              <div className="ledger-media">
+                {/* decorative: the title beside it already names the link */}
+                <Image src={r.image} alt="" width={480} height={360} loading="lazy" />
+              </div>
+            )}
           </li>
         ))}
       </ol>
